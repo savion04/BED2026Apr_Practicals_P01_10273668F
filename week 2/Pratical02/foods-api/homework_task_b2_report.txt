@@ -1,0 +1,18 @@
+Role of Elements
+The role of app.use(express.json()) is a middleware that allows the server to read JSON data sent in the request body.
+the role of req.body is to access the data sent in the request body, which is parsed by the express.json() middleware. It allows you to retrieve the data sent by the client in a structured format, such as an object or an array, depending on the content of the request.
+req.query is to contain the parameters of the url
+req.params.id contains route parameters from the URL path. It is used to identify a specific resource for updating or deleting.
+
+Describe the significance of using different HTTP methods (e.g., GET, POST, PUT, DELETE) in your API. How do they relate to CRUD operations?
+GET: Retrieves data from the server (Read)
+POST: Creates new data on the server (Create)
+PUT: Updates existing data on the server (Update)
+DELETE: Removes data from the server (Delete)
+
+Explain the meaning of these HTTP status codes:
+200 Ok - Indicates that the request was successful and the server returned the requested data.
+201 Created - Indicates that a new resource has been successfully created on the server.
+400 Bad Request - Indicates that the server cannot process the request due to a client error, such as invalid input or missing parameters.
+404 Not Found - Indicates that the requested resource could not be found on the server.
+500 Internal Server Error - Indicates that an unexpected error occurred on the server while processing the request.
