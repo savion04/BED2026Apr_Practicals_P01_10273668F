@@ -1,0 +1,10 @@
+I learned how REST APIs allow communication between a client and server using structured endpoints that handle data in JSON format. 
+I understood that HTTP methods like GET, POST, PUT, and DELETE are used to perform CRUD operations for retrieving, 
+creating, updating, and deleting resources.
+
+Why use POST for creating resources and PUT for updating?
+POST is used for creating resources as it allows the server to generate a unique identifier for the new resource,
+while PUT is used for updating because it requires the client to specify the exact resource being updated.
+
+What status code should be returned when attempting to update a non-existent resource?
+404 Not Found
