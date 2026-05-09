@@ -1,0 +1,3 @@
+Reflection
+Embedding database logic directly inside route handlers makes the code harder to read and maintain compared to using separate functions. 
+My main challenges were configuring the login user with proper database roles and handling missing validation in POST requests.
