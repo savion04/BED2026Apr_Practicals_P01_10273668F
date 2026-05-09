@@ -130,3 +130,81 @@ app.post("/books", async (req, res) => {
     }
   }
 });
+
+// Homework: Extending the books API 
+app.put("/books/:id", async (req, res) => {
+  const bookId = parseInt(req.params.id);
+  if (isNaN(bookId)) {
+    return res.status(400).send("Invalid book ID");
+  }
+  const {title, author} = req.body; // Get updated book data from request body
+  if (!title || !author) {
+    return res.status(400).send("Title and author are required");
+  }
+
+  let connection;
+  try {
+    connection = await sql.connect(dbConfig);
+
+    const updateQuery = `
+      update Books
+      set title = @title, author = @author
+      where id = @id;
+      `;
+    const updateRequest = connection.request();
+    updateRequest.input("id", bookId);
+    updateRequest.input("title", title);
+    updateRequest.input("author", author);
+    const updateResult = await updateRequest.query(updateQuery);
+
+    if (updateResult.rowsAffected[0] === 0) {
+      return res.status(404).send("Book not found");
+    }
+
+    const selectQuery = `SELECT id, title, author FROM Books WHERE id = @id`;
+    const selectRequest = connection.request();
+    selectRequest.input("id", bookId);
+    const selectResult = await selectRequest.query(selectQuery);
+
+    res.json(selectResult.recordset[0]); // Send the updated book data as JSON
+  } catch (error) {
+    console.error(`Error in PUT /books/${bookId}:`, error);
+    res.status(500).send("Error updating book");
+  } finally {
+    if (connection) {
+      await connection.close();
+    }
+  }
+});
+
+// DELETE a book (DELETE /books/:id)
+app.delete("/books/:id", async (req, res) => {
+  const bookId = parseInt(req.params.id);
+  if (isNaN(bookId)) {
+    return res.status(400).json({ error: "Invalid book ID" });
+  }
+
+  let connection;
+  try {
+    connection = await sql.connect(dbConfig);
+
+    const deleteQuery = `DELETE FROM Books WHERE id = @id`;
+    const request = connection.request();
+    request.input("id", bookId);
+    const result = await request.query(deleteQuery);
+
+    if (result.rowsAffected[0] === 0) {
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    // 204 No Content – successful deletion, no response body
+    res.status(204).send();
+  } catch (error) {
+    console.error(`Error in DELETE /books/${bookId}:`, error);
+    res.status(500).json({ error: "Internal server error" });
+  } finally {
+    if (connection) {
+      await connection.close();
+    }
+  }
+});
