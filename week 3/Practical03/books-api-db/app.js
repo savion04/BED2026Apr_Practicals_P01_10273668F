@@ -132,6 +132,7 @@ app.post("/books", async (req, res) => {
 });
 
 // Homework: Extending the books API 
+
 app.put("/books/:id", async (req, res) => {
   const bookId = parseInt(req.params.id);
   if (isNaN(bookId)) {
