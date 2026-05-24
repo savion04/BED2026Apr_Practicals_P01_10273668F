@@ -1,0 +1,29 @@
+Task1 : Reflection on Refactoring
+1. The main change was splitting the single app.js file into separate files. 
+I moved all the database queries into models/bookModel.js, all the request and response handling into controllers/bookController.js,
+ and all the input validation into middlewares/bookValidation.js
+
+2. The main challenge was getting the file imports right, especially making sure the folder paths in require() were correct. 
+It was also a bit confusing at first to decide what code belonged in the Model versus the Controller. 
+Setting up the .env file and ensuring dotenv.config() was called at the right time was another small challenge.
+
+3. With MVC, I know exactly where to add each piece of a new feature. The database logic goes in the Model, 
+the request handling goes in the Controller, and validation goes in the Middleware. 
+In the old structure, everything was mixed together in one file, which made it harder to know where to add new code.
+
+4. Each file now has one clear job, so it is much easier to find and fix issues. 
+If there is a database bug, I check the Model. If the response is wrong, I check the Controller.
+
+5. When each layer only handles one thing, the code is easier to read, test, and update. 
+
+
+Task2: Reflection on Robustness & Security
+1. Input validation middleware checks that the data sent by the user is correct before it even reaches the database. 
+This prevents bad data from being saved and gives the user a clear error message explaining what went wrong.
+
+2. Parameterized queries keep the SQL command and the user's data separate. 
+Instead of directly putting user input into the query string, 
+we use placeholders like @id or @title and pass the actual values separately using request.input()
+
+3. When an error occurs, it is important not to send detailed error messages back to the client, such as database error details or stack traces. 
+This is because those details can reveal information about how the system works, which an attacker could use to find weaknesses.
