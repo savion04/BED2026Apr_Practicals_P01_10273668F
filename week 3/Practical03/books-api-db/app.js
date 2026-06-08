@@ -68,7 +68,7 @@ app.get("/books/:id", async (req, res) => {
     const sqlQuery = `SELECT id, title, author FROM Books WHERE id = @id`;
     const request = connection.request();
     request.input("id", bookId); // Bind the id parameter
-    const result = await request.query(sqlQuery);
+    const result = await request.query(sqlQuery); // Execute the query to get the book by ID
 
     if (!result.recordset[0]) {
       return res.status(404).send("Book not found");
@@ -167,7 +167,8 @@ app.put("/books/:id", async (req, res) => {
     selectRequest.input("id", bookId);
     const selectResult = await selectRequest.query(selectQuery);
 
-    res.json(selectResult.recordset[0]); // Send the updated book data as JSON
+    res.status(200).json(selectResult.recordset[0]); // Send 200 OK status and the updated book data
+
   } catch (error) {
     console.error(`Error in PUT /books/${bookId}:`, error);
     res.status(500).send("Error updating book");
