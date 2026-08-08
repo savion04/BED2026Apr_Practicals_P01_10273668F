@@ -1,0 +1,20 @@
+{
+  "name": "youtubevid",
+  "version": "1.0.0",
+  "description": "",
+  "main": "pratice.js",
+  "scripts": {
+    "devStart": "nodemon sever.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.2.1"
+  }
+}
